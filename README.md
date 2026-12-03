@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/assets/banner.png" alt="RACM — MediRemind: Asistente de Medicamentos Android" width="100%" />
+</p>
+
+<p align="center">
   <img src="docs/assets/logo.png" width="160" alt="MediRemind Logo" style="border-radius: 28px;" />
 </p>
 
