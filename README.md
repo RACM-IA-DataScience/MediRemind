@@ -1,19 +1,18 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="RACM — MediRemind: Asistente de Medicamentos Android" width="100%" />
+  <img src="docs/assets/banner.png" alt="RACM — MediRemind: Asistente de Medicamentos Android & iOS" width="100%" />
 </p>
 
 <p align="center">
   <img src="docs/assets/logo.png" width="160" alt="MediRemind Logo" style="border-radius: 28px;" />
 </p>
 
-# 💊 MediRemind — Asistente Inteligente y Recordatorio de Medicamentos para Android
+# 💊 MediRemind — Asistente Inteligente y Recordatorio de Medicamentos para Android & iOS
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android" />
-  <img src="https://img.shields.io/badge/Language-Kotlin_1.9.23-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
-  <img src="https://img.shields.io/badge/UI-Jetpack_Compose_Material_3-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white" alt="Jetpack Compose" />
-  <img src="https://img.shields.io/badge/Database-Room_SQLite-00695C?style=for-the-badge&logo=sqlite&logoColor=white" alt="Room SQLite" />
-  <img src="https://img.shields.io/badge/Target_SDK-API_34-00B4D8?style=for-the-badge" alt="Target SDK 34" />
+  <img src="https://img.shields.io/badge/Platform-Android_%26_iOS-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android & iOS" />
+  <img src="https://img.shields.io/badge/Android-Kotlin_%2B_Jetpack_Compose-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/iOS-Swift_%2B_SwiftUI_%2B_SwiftData-FA7343?style=for-the-badge&logo=swift&logoColor=white" alt="Swift" />
+  <img src="https://img.shields.io/badge/Database-Room_%26_SwiftData-00695C?style=for-the-badge&logo=sqlite&logoColor=white" alt="Room & SwiftData" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License MIT" />
 </p>
 
@@ -21,7 +20,7 @@
 
 ## 📌 Visión General
 
-**MediRemind** es una aplicación móvil nativa para Android construida con **Kotlin** y **Jetpack Compose (Material 3)**, diseñada para solucionar el problema clínico del olvido y la falta de adherencia al tratamiento médico. 
+**MediRemind** es una aplicación móvil nativa disponible para **Android** (**Kotlin + Jetpack Compose Material 3 + Room**) y para **iOS** ([carpeta `ios/`](ios/README_IOS.md) con **Swift + SwiftUI + SwiftData**), diseñada para solucionar el problema clínico del olvido y la falta de adherencia al tratamiento médico. 
 
 El sistema combina **alarmas de precisión exacta inmunes al modo de ahorro de batería (Doze Mode)**, un **mecanismo de registro extemporáneo de dosis** con hora real y cálculo dinámico de retraso, una **base de datos farmacológica híbrida (Room local + OpenFDA REST API)**, y **sensores de geolocalización (GPS)** con radar de farmacias y geovallas preventivas.
 
