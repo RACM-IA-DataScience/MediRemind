@@ -32,6 +32,64 @@ jobs:
             -project MediRemind.xcodeproj \
             -scheme MediRemind \
             -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
             -configuration Debug \
             CODE_SIGNING_ALLOWED=NO \
             build
+
+      - name: Package Simulator App (.zip for Appetize.io)
+        working-directory: ios
+        run: |
+          cd build/Build/Products/Debug-iphonesimulator
+          zip -r ../../../../MediRemind-Simulator.zip MediRemind.app
+
+      - name: Capture Screenshots on iPhone Simulator
+        working-directory: ios
+        run: |
+          mkdir -p screenshots
+          SIM_UDID=$(xcrun simctl list devices available iPhone -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in sorted(data.get('devices', {}).items(), reverse=True):
+              if 'iOS' in runtime:
+                  for d in devices:
+                      if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                          print(d['udid'])
+                          sys.exit(0)
+          ")
+          echo "Using Simulator UDID: $SIM_UDID"
+          xcrun simctl boot "$SIM_UDID" || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
+          xcrun simctl install "$SIM_UDID" build/Build/Products/Debug-iphonesimulator/MediRemind.app
+
+          capture() {
+            local screen="$1"
+            local filename="$2"
+            xcrun simctl terminate "$SIM_UDID" com.mediremind.app || true
+            sleep 1
+            xcrun simctl launch "$SIM_UDID" com.mediremind.app --screenshot-screen "$screen"
+            sleep 4
+            xcrun simctl io "$SIM_UDID" screenshot "screenshots/${filename}.png"
+          }
+
+          capture login 01_login
+          capture home 02_home
+          capture medications 03_medications
+          capture pharmacies 04_pharmacies
+          capture history 05_history
+
+          xcrun simctl shutdown "$SIM_UDID" || true
+
+      - name: Upload Simulator App (ready for Appetize.io)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediRemind-Simulator-App
+          path: ios/MediRemind-Simulator.zip
+          retention-days: 14
+
+      - name: Upload iPhone Screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediRemind-iOS-Screenshots
+          path: ios/screenshots/*.png
+          retention-days: 14

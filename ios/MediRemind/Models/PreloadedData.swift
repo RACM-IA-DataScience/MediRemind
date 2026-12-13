@@ -48,6 +48,69 @@ enum PreloadedData {
         try? context.save()
     }
 
+    /// Datos de demostración usados únicamente cuando se toman capturas automáticas en CI (`--screenshot-screen`).
+    @MainActor
+    static func seedDemoPreviewData(in context: ModelContext) {
+        let meds = (try? context.fetch(FetchDescriptor<Medication>(sortBy: [SortDescriptor(\.name)]))) ?? []
+        guard let firstMed = meds.first(where: { $0.name.contains("Paracetamol") }) ?? meds.first,
+              let secondMed = meds.first(where: { $0.name.contains("Ibuprofeno") }) ?? meds.dropFirst().first,
+              let thirdMed = meds.first(where: { $0.name.contains("Metformina") }) ?? meds.last else { return }
+
+        // Simular un medicamento con inventario bajo para mostrar el banner de alerta en Inicio
+        if let azitro = meds.first(where: { $0.name.contains("Azitromicina") }) {
+            azitro.currentStock = 3
+        }
+
+        let rem1 = Reminder(medication: firstMed, hour: 8, minute: 0, dosageAmount: 1.0, isEnabled: true, lastActionDate: Date())
+        let rem2 = Reminder(medication: secondMed, hour: 14, minute: 0, dosageAmount: 1.0, isEnabled: true)
+        let rem3 = Reminder(medication: thirdMed, hour: 21, minute: 0, dosageAmount: 1.0, isEnabled: true)
+        context.insert(rem1)
+        context.insert(rem2)
+        context.insert(rem3)
+
+        let now = Date()
+        let h1 = DoseHistory(
+            userId: "guest_local",
+            medicationId: firstMed.id,
+            reminderId: rem1.id,
+            medicationName: firstMed.name,
+            activeCompound: firstMed.activeCompound,
+            dosageTaken: "1",
+            scheduledTime: now.addingTimeInterval(-3600),
+            actionTime: now.addingTimeInterval(-3540),
+            status: "TAKEN",
+            notes: "Tomada después del desayuno"
+        )
+        let h2 = DoseHistory(
+            userId: "guest_local",
+            medicationId: secondMed.id,
+            reminderId: rem2.id,
+            medicationName: secondMed.name,
+            activeCompound: secondMed.activeCompound,
+            dosageTaken: "1",
+            scheduledTime: now.addingTimeInterval(-86400),
+            actionTime: now.addingTimeInterval(-86400 + 25 * 60),
+            status: "TAKEN",
+            notes: "Tomada en la oficina"
+        )
+        let h3 = DoseHistory(
+            userId: "guest_local",
+            medicationId: thirdMed.id,
+            reminderId: rem3.id,
+            medicationName: thirdMed.name,
+            activeCompound: thirdMed.activeCompound,
+            dosageTaken: "0",
+            scheduledTime: now.addingTimeInterval(-172800),
+            actionTime: now.addingTimeInterval(-172800),
+            status: "SKIPPED",
+            notes: "Olvidada durante viaje"
+        )
+        context.insert(h1)
+        context.insert(h2)
+        context.insert(h3)
+        try? context.save()
+    }
+
     static func initialMedications() -> [Medication] {
         [
             // --- ANALGÉSICOS Y ANTIINFLAMATORIOS ---

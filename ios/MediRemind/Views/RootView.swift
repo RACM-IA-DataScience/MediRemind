@@ -50,11 +50,34 @@ struct RootView: View {
                 }
                 .tint(AppColors.primary)
                 .task {
+                    guard !ScreenshotMode.isActive else { return }
                     await notificationManager.requestAuthorization()
                     locationManager.syncGeofences(for: savedPlaces)
                 }
             }
         }
         .animation(.easeInOut(duration: 0.25), value: authManager.currentUser)
+        .onAppear {
+            configureScreenshotScreenIfNeeded()
+        }
+    }
+
+    private func configureScreenshotScreenIfNeeded() {
+        guard let screen = ScreenshotMode.requestedScreen else { return }
+        if screen == "login" {
+            authManager.signOut()
+            return
+        }
+        authManager.signInAsGuest(customName: "Roberto")
+        switch screen {
+        case "medications":
+            selectedTab = .medications
+        case "pharmacies":
+            selectedTab = .pharmacies
+        case "history":
+            selectedTab = .history
+        default:
+            selectedTab = .home
+        }
     }
 }

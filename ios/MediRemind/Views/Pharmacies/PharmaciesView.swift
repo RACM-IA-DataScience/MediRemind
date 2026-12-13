@@ -122,7 +122,7 @@ struct PharmaciesView: View {
                 PlacesView()
             }
             .onAppear {
-                if locationManager.currentLocation == nil {
+                if !ScreenshotMode.isActive && locationManager.currentLocation == nil {
                     locationManager.fetchCurrentLocation()
                 }
             }
