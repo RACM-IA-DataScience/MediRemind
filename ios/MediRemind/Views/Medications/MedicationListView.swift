@@ -124,7 +124,7 @@ struct MedicationListView: View {
 
 private struct MedicationCardRow: View {
     let medication: Medication
-    let onTap: () -> Unit
+    let onTap: () -> Void
 
     var body: some View {
         Button(action: onTap) {

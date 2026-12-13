@@ -109,7 +109,7 @@ private struct MetricColumn: View {
 
 private struct HistoryRowView: View {
     let item: DoseHistory
-    let onDeleteTapped: () -> Unit
+    let onDeleteTapped: () -> Void
 
     var body: some View {
         let isTaken = item.status == "TAKEN"
@@ -168,8 +168,8 @@ private struct HistoryRowView: View {
 private struct DeleteHistoryConfirmationSheet: View {
     let item: DoseHistory
     @Binding var restoreStock: Bool
-    let onConfirm: () -> Unit
-    let onCancel: () -> Unit
+    let onConfirm: () -> Void
+    let onCancel: () -> Void
 
     var body: some View {
         NavigationStack {

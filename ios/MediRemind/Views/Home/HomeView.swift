@@ -239,7 +239,7 @@ private struct AdherenceCardView: View {
 
 private struct LowStockBannerView: View {
     let count: Int
-    let onFindPharmacies: () -> Unit
+    let onFindPharmacies: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
@@ -270,11 +270,11 @@ private struct LowStockBannerView: View {
 }
 
 private struct QuickActionsStripView: View {
-    let onRecordDose: () -> Unit
-    let onAddMedication: () -> Unit
-    let onDrugDatabase: () -> Unit
-    let onPharmacies: () -> Unit
-    let onPlaces: () -> Unit
+    let onRecordDose: () -> Void
+    let onAddMedication: () -> Void
+    let onDrugDatabase: () -> Void
+    let onPharmacies: () -> Void
+    let onPlaces: () -> Void
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -293,7 +293,7 @@ private struct QuickActionButton: View {
     let title: String
     let icon: String
     let isHighlighted: Bool
-    let action: () -> Unit
+    let action: () -> Void
 
     var body: some View {
         Button(action: action) {
@@ -315,9 +315,9 @@ private struct QuickActionButton: View {
 
 private struct ReminderRowCardView: View {
     let reminder: Reminder
-    let onTakeNow: () -> Unit
-    let onPickTime: () -> Unit
-    let onSkip: () -> Unit
+    let onTakeNow: () -> Void
+    let onPickTime: () -> Void
+    let onSkip: () -> Void
 
     var body: some View {
         let med = reminder.medication
@@ -386,7 +386,7 @@ private struct ReminderRowCardView: View {
 }
 
 private struct EmptyRemindersCardView: View {
-    let onAdd: () -> Unit
+    let onAdd: () -> Void
 
     var body: some View {
         VStack(spacing: 12) {
