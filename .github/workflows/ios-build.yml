@@ -43,6 +43,28 @@ jobs:
           cd build/Build/Products/Debug-iphonesimulator
           zip -r ../../../../MediRemind-Simulator.zip MediRemind.app
 
+      - name: Build MediRemind for Physical iPhone (.ipa)
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project MediRemind.xcodeproj \
+            -scheme MediRemind \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build-device \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package Unsigned .ipa for iPhone (AltStore / Sideloadly)
+        working-directory: ios
+        run: |
+          mkdir -p ipa_stage/Payload
+          cp -R build-device/Build/Products/Release-iphoneos/MediRemind.app ipa_stage/Payload/
+          cd ipa_stage
+          zip -r ../MediRemind-Unsigned.ipa Payload
+
       - name: Capture Screenshots on iPhone Simulator
         working-directory: ios
         run: |
@@ -92,4 +114,11 @@ jobs:
         with:
           name: MediRemind-iOS-Screenshots
           path: ios/screenshots/*.png
+          retention-days: 14
+
+      - name: Upload Physical iPhone .ipa (Sideloadly / AltStore)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MediRemind-iPhone-IPA
+          path: ios/MediRemind-Unsigned.ipa
           retention-days: 14
