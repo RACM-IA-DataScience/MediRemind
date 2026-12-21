@@ -94,6 +94,7 @@ jobs:
             xcrun simctl io "$SIM_UDID" screenshot "screenshots/${filename}.png"
           }
 
+          capture splash 00_splash
           capture login 01_login
           capture home 02_home
           capture medications 03_medications

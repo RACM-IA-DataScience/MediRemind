@@ -9,6 +9,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.mediremind.app.ui.screens.auth.LoginScreen
+import com.mediremind.app.ui.screens.splash.SplashScreen
 import com.mediremind.app.ui.screens.home.HomeScreen
 import com.mediremind.app.ui.screens.medications.AddEditMedicationScreen
 import com.mediremind.app.ui.screens.medications.DrugSearchScreen
@@ -33,9 +34,17 @@ fun NavGraph(
     val currentDestination = navBackStackEntry?.destination
 
     val currentUser by authViewModel.currentUser.collectAsState()
-    val startDestination = if (currentUser != null) Screen.Home.route else Screen.Login.route
-
     val shouldShowBottomBar = currentDestination?.route in BottomNavItems.map { it.route }
+    val isSplashRoute = currentDestination?.route == Screen.Splash.route
+
+    LaunchedEffect(currentUser, currentDestination?.route) {
+        val route = currentDestination?.route
+        if (currentUser == null && route != null && route != Screen.Splash.route && route != Screen.Login.route) {
+            navController.navigate(Screen.Login.route) {
+                popUpTo(0) { inclusive = true }
+            }
+        }
+    }
 
     Scaffold(
         bottomBar = {
@@ -63,9 +72,20 @@ fun NavGraph(
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = startDestination,
-            modifier = Modifier.padding(innerPadding)
+            startDestination = Screen.Splash.route,
+            modifier = if (isSplashRoute) Modifier else Modifier.padding(innerPadding)
         ) {
+            composable(Screen.Splash.route) {
+                SplashScreen(
+                    onContinue = {
+                        val nextRoute = if (currentUser != null) Screen.Home.route else Screen.Login.route
+                        navController.navigate(nextRoute) {
+                            popUpTo(Screen.Splash.route) { inclusive = true }
+                        }
+                    }
+                )
+            }
+
             composable(Screen.Login.route) {
                 LoginScreen(
                     authViewModel = authViewModel,

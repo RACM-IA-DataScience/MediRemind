@@ -9,6 +9,7 @@ import androidx.compose.material.icons.filled.Medication
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class Screen(val route: String, val title: String, val icon: ImageVector? = null) {
+    object Splash : Screen("splash", "Bienvenida")
     object Login : Screen("login", "Iniciar Sesión")
     object Home : Screen("home", "Inicio", Icons.Default.Home)
     object Medications : Screen("medications", "Medicinas", Icons.Default.Medication)

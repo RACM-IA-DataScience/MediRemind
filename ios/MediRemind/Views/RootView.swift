@@ -17,10 +17,17 @@ struct RootView: View {
 
     @Query private var savedPlaces: [SavedPlace]
     @State private var selectedTab: MainTab = .home
+    @State private var showSplash: Bool = (ScreenshotMode.requestedScreen == nil || ScreenshotMode.requestedScreen == "splash")
 
     var body: some View {
         Group {
-            if authManager.currentUser == nil {
+            if showSplash {
+                SplashView {
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        showSplash = false
+                    }
+                }
+            } else if authManager.currentUser == nil {
                 LoginView()
             } else {
                 TabView(selection: $selectedTab) {
@@ -64,6 +71,11 @@ struct RootView: View {
 
     private func configureScreenshotScreenIfNeeded() {
         guard let screen = ScreenshotMode.requestedScreen else { return }
+        if screen == "splash" {
+            showSplash = true
+            return
+        }
+        showSplash = false
         if screen == "login" {
             authManager.signOut()
             return
